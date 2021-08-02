@@ -1,1 +1,1 @@
-## [Introduction](https://github.com/dotnettools/SharpGrabber/wiki/Introduction)
+- [Introduction](https://github.com/dotnettools/SharpGrabber/wiki/Introduction)
