@@ -1,6 +1,4 @@
-# Introduction
-
-## What's SharpGrabber?
+# What's SharpGrabber?
 SharpGrabber is a .NET Standard library that defines abstractions for writing a multi-purpose scraping bot.
 Its job is to look up the address of certain web resources and take useful information.
 This data may include information about images, videos or any other information of interest.
@@ -8,7 +6,7 @@ This data may include information about images, videos or any other information 
 The core library however, as mentioned before, doesn't actually provide the functionalities mentioned above.
 The actual scraping job is done by *grabber*s implementing the interface `IGrabber`.
 
-## Grabber
+# Grabber
 A grabber targets certain types of resources, or websites. It accepts a URI, tests if it supports it, and if it does, it proceeds with the scraping and finally grabs the requested data.
 
 For example, a YouTube grabber that is able to get information about a video works like this:
@@ -19,7 +17,7 @@ For example, a YouTube grabber that is able to get information about a video wor
 
 Grabbers act according to the options sent with the grab request. The caller can specify what kind of resources it needs and the grabber *should not* return any other resources. This helps minimize the amount of resources spent to reach caller's goal.
 
-## Multi-Grabber
+# Multi-Grabber
 As mentioned before, a grabber is responsible for a single target. For instance, an Instagram grabber can only grab from Instagram.
 That works just fine when we're always working with Instagram and don't care about any other grabbers.
 But what if we don't know what service the URI refers to? The multi-grabber saves the day!
