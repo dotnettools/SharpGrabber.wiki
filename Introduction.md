@@ -28,3 +28,26 @@ The difference is that it has an internal list of grabbers. When a grab is reque
 If this is not the behavior you desire, you can always write your own custom multi-grabber.
 Let's say there could be potentially multiple grabbers supporting the URI, and you want your multi-grabber to collect all of the returned values. You can easily implement `IMultiGrabber` and achieve this.
 Notice that this is different than the default multi-grabber because it doesn't only use the first grabber that works.
+
+# Grab Result
+Result of a grab operation is returned as an instance of `GrabResult`.
+The object contains the most basic information such as title, content creation date etc. and also a collection of 
+small pieces of information called *resources*.
+
+## Grabbed Resources
+Any piece of data grabbed from a URL is wrapped in an object implementing `IGrabbed`.
+This includes basic information, media files, playlists etc.
+
+You can write your own classes implementing `IGrabbed` when necessary. Now let's go through some of the built-in resource types.
+
+### GrabbedInfo
+Contains common information found on the page; such as author, total views, length etc.
+
+### GrabbedImage
+Provides information about an image specific to the subject of content.
+
+### GrabbedMedia
+Provides information about exactly one single media file. It can be video or audio, which can be understood with its properties. URL, format, bit-rate, and many other properties are also available.
+
+### GrabbedStream
+Provides information grabbed from an HLS stream, such as length and segments.
