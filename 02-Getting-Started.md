@@ -1,7 +1,7 @@
 # Package Installation
 The `SharpGrabber` package defines abstractions only. The actual grabbers have their own packages and should be installed separately.
 
-## <a href="https://www.nuget.org/packages/SharpGrabber/">SharpGrabber</a> - Core Package
+## <a href="https://www.nuget.org/packages/SharpGrabber/">SharpGrabber</a>
     Install-Package SharpGrabber -Version 2.0.1
 
 ## <a href="https://www.nuget.org/packages/SharpGrabber.Converter/">SharpGrabber.Converter</a>
@@ -16,7 +16,7 @@ The high-quality output is possible thanks to the `SharpGrabber.Converter` libra
 
     Install-Package SharpGrabber.YouTube -Version 1.1
 
-### <a href="https://www.nuget.org/packages/SharpGrabber.Vimeo/">Vimeo</a>
+## <a href="https://www.nuget.org/packages/SharpGrabber.Vimeo/">Vimeo</a>
     Install-Package SharpGrabber.Vimeo -Version 1.0
 
 ## <a href="https://www.nuget.org/packages/SharpGrabber.Instagram/">Instagram</a>
@@ -31,7 +31,8 @@ This package also supports `AES-128` decryption.
 
     Install-Package SharpGrabber.Hls -Version 1.0
 
-## <a href="https://www.nuget.org/packages/SharpGrabber.Adult/">Adult</a> - `PornHub`, `xnxx`, and `xvideos`
+## <a href="https://www.nuget.org/packages/SharpGrabber.Adult/">Adult</a>
+Adds support for `PornHub`, `xnxx`, and `xvideos`.
 
     Install-Package SharpGrabber.Adult -Version 1.0.1
 
