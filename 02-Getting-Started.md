@@ -1,3 +1,40 @@
+# Package Installation
+The `SharpGrabber` package defines abstractions only. The actual grabbers have their own packages and should be installed separately.
+
+## <a href="https://www.nuget.org/packages/SharpGrabber/">SharpGrabber</a> - Core Package
+    Install-Package SharpGrabber -Version 2.0.1
+
+## <a href="https://www.nuget.org/packages/SharpGrabber.Converter/">SharpGrabber.Converter</a>
+It's an optional package to work with media files. Using this package, you can easily concatenate video segments, or mux audio and video channels.
+It uses `ffmpeg` shared libraries underneath.
+
+    Install-Package SharpGrabber.Converter -Version 1.0
+
+## <a href="https://www.nuget.org/packages/SharpGrabber.YouTube/">YouTube</a>
+Adds support to download high-quality videos from YouTube, even if they are served as separate video and audio files only.
+The high-quality output is possible thanks to the `SharpGrabber.Converter` library.
+
+    Install-Package SharpGrabber.YouTube -Version 1.1
+
+### <a href="https://www.nuget.org/packages/SharpGrabber.Vimeo/">Vimeo</a>
+    Install-Package SharpGrabber.Vimeo -Version 1.0
+
+## <a href="https://www.nuget.org/packages/SharpGrabber.Instagram/">Instagram</a>
+Warning: This grabber is not guaranteed to work. It works only for clients that Instagram allows anonymous access to public content.
+
+    Install-Package SharpGrabber.Instagram -Version 0.1
+
+## <a href="https://www.nuget.org/packages/SharpGrabber.Hls/">HLS - M3U8 playlists</a>
+This package adds the capability to parse M3U8 playlist files - including master playlists - and download video segments.
+With the help of the `SharpGrabber.Converter` package, segments may be joined together.
+This package also supports `AES-128` decryption.
+
+    Install-Package SharpGrabber.Hls -Version 1.0
+
+## <a href="https://www.nuget.org/packages/SharpGrabber.Adult/">Adult</a> - `PornHub`, `xnxx`, and `xvideos`
+
+    Install-Package SharpGrabber.Adult -Version 1.0.1
+
 # Building a Grabber
 First things first. To start grabbing stuff, the first thing you'll need is to build a grabber - the sole purpose of `GrabberBuilder`.
 It provides a fluent way to build a multi-grabber.
