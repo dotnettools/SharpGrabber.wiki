@@ -67,7 +67,7 @@ The following example is a console application that downloads separate audio/vid
             merger.OutputMimeType = videoStream.Format.Mime;
             merger.OutputShortName = videoStream.Format.Extension;
             merger.Build();
-            Console.WriteLine($"Output file successfully .");
+            Console.WriteLine($"Output file successfully created.");
         }
 
         private static GrabbedMedia ChooseMonoMedia(GrabResult result, MediaChannels channel)
