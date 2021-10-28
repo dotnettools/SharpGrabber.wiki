@@ -73,3 +73,7 @@ The collection of grabbed resources returned by `GrabAsync` usually contains var
     var images = grabResult.Resources<GrabbedImage>().ToArray();
     var mediaFiles = grabResult.Resources<GrabbedMedia>().ToArray();
     Console.WriteLine("Found {0} images and {1} media files", images.Length, mediaFiles.Length);
+    var sortedMediaFiles = mediaFiles.OrderByResolutionDescending().ThenByBitRateDescending().ToArray();
+    var bestVideo = mediaFiles.GetHighestQualityVideo();
+    var bestAudio = mediaFiles.GetHighestQualityAudio();
+    Console.WriteLine("Best video = {0}, Best audio = {1}", bestVideo, bestAudio);
