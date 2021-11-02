@@ -42,14 +42,16 @@ It provides a fluent way to build a multi-grabber.
 
 ## Example
 
-    var grabber = GrabberBuilder.New()
-                                .UseDefaultServices()
-                                .AddYouTube()
-                                .AddInstagram()
-                                .AddVimeo()
-                                .AddHls()
-                                .AddPornHub()
-                                .Build();
+```csharp
+var grabber = GrabberBuilder.New()
+							.UseDefaultServices()
+							.AddYouTube()
+							.AddInstagram()
+							.AddVimeo()
+							.AddHls()
+							.AddPornHub()
+							.Build();
+```
 
 **Note:** You need to install corresponding grabber packages to be able to add them to the grabber builder e.g. `SharpGrabber.YouTube`.
 
