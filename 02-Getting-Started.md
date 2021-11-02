@@ -59,7 +59,9 @@ Then you can access the collection of all grabbed resources from `grabResult.Res
 
 ## Example
 
-    var grabResult = await grabber.GrabAsync(new Uri("https://www.youtube.com/watch?v=LTseTg48568"));
+```csharp
+var grabResult = await grabber.GrabAsync(new Uri("https://www.youtube.com/watch?v=LTseTg48568"));
+```
 
 **Note:** In the example above the simplest form of `GrabAsync` is used. You can provide `CancellationToken`, `IProgress`, and `GrabOptions` to other overloads. `GrabOptions` allows you to avoid grabbing unnecessary information and therefore avoid useless process cycles and potential network usage.
 
@@ -68,12 +70,14 @@ The collection of grabbed resources returned by `GrabAsync` usually contains var
 
 ## Example
 
-    Console.WriteLine("Grabbed {0}", grabResult.Title);
-    var info = grabResult.Resource<GrabbedInfo>();
-    var images = grabResult.Resources<GrabbedImage>().ToArray();
-    var mediaFiles = grabResult.Resources<GrabbedMedia>().ToArray();
-    Console.WriteLine("Found {0} images and {1} media files", images.Length, mediaFiles.Length);
-    var sortedMediaFiles = mediaFiles.OrderByResolutionDescending().ThenByBitRateDescending().ToArray();
-    var bestVideo = mediaFiles.GetHighestQualityVideo();
-    var bestAudio = mediaFiles.GetHighestQualityAudio();
-    Console.WriteLine("Best video = {0}, Best audio = {1}", bestVideo, bestAudio);
+```csharp
+Console.WriteLine("Grabbed {0}", grabResult.Title);
+var info = grabResult.Resource<GrabbedInfo>();
+var images = grabResult.Resources<GrabbedImage>().ToArray();
+var mediaFiles = grabResult.Resources<GrabbedMedia>().ToArray();
+Console.WriteLine("Found {0} images and {1} media files", images.Length, mediaFiles.Length);
+var sortedMediaFiles = mediaFiles.OrderByResolutionDescending().ThenByBitRateDescending().ToArray();
+var bestVideo = mediaFiles.GetHighestQualityVideo();
+var bestAudio = mediaFiles.GetHighestQualityAudio();
+Console.WriteLine("Best video = {0}, Best audio = {1}", bestVideo, bestAudio);
+```
