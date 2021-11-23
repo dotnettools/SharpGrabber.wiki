@@ -26,5 +26,34 @@ Install the <a href="https://www.nuget.org/packages/SharpGrabber.BlackWidow/">Nu
 Install-Package SharpGrabber.BlackWidow -Version 1.0.1
 ```
 
+# Official Grabber Repository
+This GitHub repository provides a collection of grabber scripts.
+You can find all of the officially available grabber scripts <a href="https://github.com/dotnettools/SharpGrabber/tree/master/blackwidow/repo">here</a>.
+All contributions to the grabber scripts should be done on this directory and merged through PRs.
+
 # Usage
-*WIP*
+
+## 1. Creating BlackWidow Service
+```csharp
+var service = await BlackWidowBuilder.New()
+                .SetScriptHost(ScriptHost = new())
+                .ConfigureInterpreterService(icfg => icfg.AddJint())
+                .ConfigureLocalRepository(cfg => cfg.UsePhysical(@"blackwidow/repo"))
+                .ConfigureRemoteRepository(cfg => cfg.UseOfficial())
+                .BuildAsync();
+```
+
+1. `SetScriptHost` sets the `IScriptHost`, which is an object with callback methods that are called directly from the script, such as `console.log`.
+1. `ConfigureInterpreterService` configures the BlackWidow service to add JavaScript support using `Jint`.
+1. Using `ConfigureLocalRepository` and `UsePhysical` we specify a local path relative to current directory.
+1. Using `ConfigureRemoteRepository` and `UseOfficial` we declare that our remote source-of-truth is actually the official SharpGrabber GitHub repository.
+
+## 2. Use the dynamic grabber
+BlackWidow service provides an `IGrabber` instance. This special `IGrabber` is dynamic, meaning that it has an always up-to-date internal list of grabbers, each associated with a local script.
+
+```csharp
+// while building the Multi-Grabber
+var grabber = GrabberBuilder.New()
+               .UseDefaultServices()
+               .Add(service)
+```
