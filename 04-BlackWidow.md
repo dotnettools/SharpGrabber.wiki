@@ -49,7 +49,7 @@ var service = await BlackWidowBuilder.New()
 1. Using `ConfigureRemoteRepository` and `UseOfficial` we declare that our remote source-of-truth is actually the official SharpGrabber GitHub repository.
 
 ## 2. Use the dynamic grabber
-BlackWidow service provides an `IGrabber` instance. This special `IGrabber` is dynamic, meaning that it has an always up-to-date internal list of grabbers, each associated with a local script.
+BlackWidow service provides an `IGrabber` instance. This special implementation of `IGrabber` is dynamic, meaning that it has an always up-to-date internal list of grabbers, each associated with a local script.
 
 ```csharp
 // while building the Multi-Grabber
