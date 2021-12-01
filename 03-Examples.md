@@ -122,3 +122,132 @@ public static class Program
 	}
 }
 ```
+
+# Grabbing video from an M3U8 playlist
+The following example is a console application that downloads all `.ts` segment files referenced in an M3U8 playlist file, and concatenates them into a single media file.
+
+**Packages**: `SharpGrabber`, `SharpGrabber.Hls`, `SharpGrabber.Converter`
+
+```csharp
+class Program
+    {
+        private static readonly IGrabber _grabber;
+        private static readonly HttpClient _client = new();
+
+        static Program()
+        {
+            _grabber = GrabberBuilder.New()
+                .UseDefaultServices()
+                .AddHls()
+                .Build();
+        }
+
+        static async Task Main(string[] args)
+        {
+            Console.WriteLine("Enter FFMPEG path:");
+            var ffmpegPath = Console.ReadLine().Trim();
+            FFmpeg.AutoGen.ffmpeg.RootPath = ffmpegPath;
+
+            Console.WriteLine("URL of the M3U8 file: ");
+            var url = Console.ReadLine();
+
+            await Grab(new Uri(url));
+        }
+
+        private static async Task Grab(Uri uri)
+        {
+            Console.WriteLine($"Grabbing from {uri}...");
+            var grabResult = await _grabber.GrabAsync(uri).ConfigureAwait(false);
+
+            var reference = grabResult.Resource<GrabbedHlsStreamReference>();
+            if (reference != null)
+            {
+                // Redirect to an M3U8 playlist
+                await Grab(reference.ResourceUri);
+                return;
+            }
+
+            var metadataResources = grabResult.Resources<GrabbedHlsStreamMetadata>().ToArray();
+            if (metadataResources.Length > 0)
+            {
+                // Description for one or more M3U8 playlists
+                GrabbedHlsStreamMetadata selection;
+                if (metadataResources.Length == 1)
+                {
+                    selection = metadataResources.Single();
+                }
+                else
+                {
+                    Console.WriteLine();
+                    Console.WriteLine("=== Streams ===");
+                    for (var i = 0; i < metadataResources.Length; i++)
+                    {
+                        var res = metadataResources[i];
+                        Console.WriteLine("{0}. {1}", i + 1, $"{res.Name} {res.Resolution}");
+                    }
+                    Console.Write("Select a stream: ");
+                    selection = metadataResources[int.Parse(Console.ReadLine()) - 1];
+                }
+
+                // Get information from the HLS stream
+                var grabbedStream = await selection.Stream.Value;
+                await Grab(grabbedStream, selection, grabResult);
+                return;
+            }
+
+            throw new Exception("Could not grab the HLS stream.");
+        }
+
+        private static async Task Grab(GrabbedHlsStream stream, GrabbedHlsStreamMetadata metadata, GrabResult grabResult)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Downloading ===");
+            Console.WriteLine("{0} segments", stream.Segments.Count);
+            Console.WriteLine("Duration: {0}", stream.Length);
+
+            var tempFiles = new List<string>();
+            try
+            {
+                for (var i = 0; i < stream.Segments.Count; i++)
+                {
+                    var segment = stream.Segments[i];
+                    Console.Write($"Downloading segment #{i + 1} {segment.Title}...");
+                    var outputPath = Path.GetTempFileName();
+                    tempFiles.Add(outputPath);
+                    using var responseStream = await _client.GetStreamAsync(segment.Uri);
+                    using var inputStream = await grabResult.WrapStreamAsync(responseStream);
+                    using var outputStream = new FileStream(outputPath, FileMode.Create);
+                    await inputStream.CopyToAsync(outputStream);
+                    Console.WriteLine(" OK");
+                }
+
+                CreateOutputFile(tempFiles, metadata);
+            }
+            finally
+            {
+                foreach (var tempFile in tempFiles)
+                {
+                    if (File.Exists(tempFile))
+                        File.Delete(tempFile);
+                }
+                Console.WriteLine("Cleaned up temp files.");
+            }
+        }
+
+        private static void CreateOutputFile(List<string> tempFiles, GrabbedHlsStreamMetadata metadata)
+        {
+            Console.WriteLine("All segments were downloaded successfully.");
+            Console.Write("Enter a path for the output file: ");
+            var outputPath = Console.ReadLine();
+            var concatenator = new MediaConcatenator(outputPath)
+            {
+                OutputMimeType = metadata.OutputFormat.Mime,
+                OutputExtension = metadata.OutputFormat.Extension,
+            };
+            foreach (var tempFile in tempFiles)
+                concatenator.AddSource(tempFile);
+            concatenator.Build();
+            Console.WriteLine("Output file created successfully!");
+        }
+    }
+```
