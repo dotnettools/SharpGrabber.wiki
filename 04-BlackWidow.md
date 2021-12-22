@@ -60,4 +60,31 @@ var grabber = GrabberBuilder.New()
 
 # Writing Scripts
 This section describes how one can write grabber scripts in JavaScript.
+
+## Basics
+A grabber script should expose two methods to its BlackWidow host, named `supports` and `grab` - as if implementing `IGrabber`.
+The host defines a variable named `grabber` in the global scope. The script should set the grab methods on this value.
+
+### grabber.supports (url: string): bool
+
+This method tests if this grabber supports the input URL.
+```js
+grabber.supports = url => /^https?:\/\/(www\.)?example\.com/.test(url)
+```
+
+### grabber.grab (request: GrabRequest, result: GrabResult): bool
+
+This method processes *request* by grabbing information from the provided URL, and updates *result*.
+```js
+grabber.grab = (request, result) => {
+    const url = request.url
+    result.title = '<title of the video!>'
+    result.grab('info', {
+	author: 'Some guy',
+	length: 60, // 1m
+    })
+    ...
+}
+```
+
 *Work in progress*
