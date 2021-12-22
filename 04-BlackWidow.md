@@ -57,3 +57,7 @@ var grabber = GrabberBuilder.New()
                .UseDefaultServices()
                .Add(service)
 ```
+
+# Writing Scripts
+This section describes how one can write grabber scripts in JavaScript.
+*Work in progress*
