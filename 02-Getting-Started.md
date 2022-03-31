@@ -15,7 +15,7 @@ This package adds the capability to parse M3U8 playlist files - including master
 With the help of the `SharpGrabber.Converter` package, segments may be joined together.
 This package also supports `AES-128` decryption.
 
-    Install-Package SharpGrabber.Hls -Version 1.2
+    Install-Package SharpGrabber.Hls -Version 1.3
 
 ## <a href="https://www.nuget.org/packages/SharpGrabber.YouTube/">YouTube</a>
 Adds support to download high-quality videos from YouTube, even if they are served as separate video and audio files only.
