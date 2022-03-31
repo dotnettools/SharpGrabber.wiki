@@ -23,7 +23,7 @@ The BlackWidow library provides a service that takes two repositories, a local o
 
 Install the <a href="https://www.nuget.org/packages/SharpGrabber.BlackWidow/">NuGet</a> package.
 ```powershell
-Install-Package SharpGrabber.BlackWidow -Version 1.0.2
+Install-Package SharpGrabber.BlackWidow -Version 1.1
 ```
 
 # Official Grabber Repository
