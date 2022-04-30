@@ -34,7 +34,7 @@ Warning: This grabber is not guaranteed to work. It works only for clients that 
 ## <a href="https://www.nuget.org/packages/SharpGrabber.Adult/">Adult</a>
 Adds support for `PornHub`, `xnxx`, and `xvideos`.
 
-    Install-Package SharpGrabber.Adult -Version 1.0.1
+    Install-Package SharpGrabber.Adult -Version 1.0.2
 
 # Building a Grabber
 First things first. To start grabbing stuff, the first thing you'll need is to build a grabber - the sole purpose of `GrabberBuilder`.
