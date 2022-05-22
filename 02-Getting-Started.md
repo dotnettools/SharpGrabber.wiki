@@ -46,10 +46,8 @@ It provides a fluent way to build a multi-grabber.
 var grabber = GrabberBuilder.New()
 			    .UseDefaultServices()
 			    .AddYouTube()
-			    .AddInstagram()
 			    .AddVimeo()
 			    .AddHls()
-			    .AddPornHub()
 			    .Build();
 ```
 
