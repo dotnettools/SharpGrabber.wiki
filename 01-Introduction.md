@@ -38,7 +38,7 @@ small pieces of information called *resources*.
 Any piece of data grabbed from a URL is wrapped in an object implementing `IGrabbed`.
 This includes basic information, media files, playlists etc.
 
-You can write your own classes implementing `IGrabbed` when necessary. Now let's go through some of the built-in resource types.
+You can write your own classes implementing `IGrabbed` where necessary. Now let's go through some of the built-in resource types.
 
 ### GrabbedInfo
 Contains common information found on the page; such as author, total views, length etc.
