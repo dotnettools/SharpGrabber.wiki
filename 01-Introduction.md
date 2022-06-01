@@ -47,7 +47,7 @@ Contains common information found on the page; such as author, total views, leng
 Provides information about an image specific to the subject of content.
 
 ### GrabbedMedia
-Provides information about one single media file. It can be video or audio, which can be understood from its properties. URL, format, bit-rate, and many other properties are also available.
+Provides information about one single media file. It can contain video or audio, which can be determined by its properties. URL, format, bit-rate, and many other properties are also available.
 
 ### GrabbedStream
 Provides information grabbed from an HLS stream, such as length and segments.
