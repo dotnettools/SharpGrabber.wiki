@@ -54,7 +54,7 @@ var grabber = GrabberBuilder.New()
 			    .Build();
 ```
 
-**Note:** You need to install corresponding grabber packages to be able to add them to the grabber builder e.g. `SharpGrabber.YouTube`.
+**Note:** You'll need to install the corresponding grabber packages to be able to add them to the a grabber builder e.g. `SharpGrabber.YouTube`.
 
 # Grabbing Resources
 Now you should provide the grabber with a URL to scrape.
