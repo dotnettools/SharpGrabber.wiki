@@ -8,7 +8,7 @@ The `SharpGrabber` package defines abstractions only. The actual grabbers have t
 It's an optional package to work with media files. Using this package, you can easily concatenate video segments, or mux audio and video channels.
 It uses `ffmpeg` shared libraries underneath.
 
-    Install-Package SharpGrabber.Converter -Version 1.0
+    Install-Package SharpGrabber.Converter -Version 1.1
 
 ## <a href="https://www.nuget.org/packages/SharpGrabber.Hls/">HLS - M3U8 playlists</a>
 This package adds the capability to parse M3U8 playlist files - including master playlists - and download video segments.
